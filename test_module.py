@@ -12,7 +12,7 @@ class UnitTests(unittest.TestCase):
             'mean': [
                 [13.0, 6.0, 3.6666666666666665],
                 [12.333333333333334, 4.666666666666667, 5.666666666666667],
-                7.777777777777778,
+                7.555555555555555,
             ],
             'variance': [
                 [
@@ -36,9 +36,17 @@ class UnitTests(unittest.TestCase):
             'min': [[5, 1, 1], [5, 1, 1], 1],
             'sum': [[39, 18, 11], [37, 14, 17], 68],
         }
-        self.assertAlmostEqual(
-            actual, expected, "Expected different output when calling 'calculate()'"
-        )
+
+        self.assertEqual(set(actual.keys()), set(expected.keys()))
+        for key in expected:
+            self.assertEqual(len(actual[key]), len(expected[key]))
+            for a_item, e_item in zip(actual[key], expected[key]):
+                if isinstance(e_item, list):
+                    self.assertEqual(len(a_item), len(e_item))
+                    for a_val, e_val in zip(a_item, e_item):
+                        self.assertAlmostEqual(a_val, e_val, places=7)
+                else:
+                    self.assertAlmostEqual(a_item, e_item, places=7)
 
     def test_calculate_with_few_digits(self):
         self.assertRaises(
@@ -48,3 +56,4 @@ class UnitTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
